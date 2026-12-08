@@ -1,27 +1,25 @@
-# ProfileService
+#MAL2018 ProfileService
 
-A RESTful microservice developed using Python, FastAPI and Microsoft SQL Server. The application provides API endpoints for managing user profile data.
+A microserver developed using Python, FastAPI and using Microsoft SQL Server to store user data in a database. The application includes API endpoints for managing user profile data.
 
-## Prerequisites
 
-Before running this project, install:
+# Before running this project:
 
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/)
-- [Microsoft SQL Server](https://www.microsoft.com/en-us/sql-server/sql-server-downloads)
-- [SQL Server Management Studio (SSMS)](https://learn.microsoft.com/en-us/ssms/install/install)
+Please ensure that you have installed the following:
 
-Visual Studio Code and a local Python installation are not required.
+- Docker Desktop - (https://www.docker.com/products/docker-desktop/)
+- Microsoft SQL Server - (https://www.microsoft.com/en-us/sql-server/sql-server-downloads)
+- SQL Server Management Studio (SSMS) - (https://learn.microsoft.com/en-us/ssms/install/install)
 
-## Project Structure
+# Project Structure
 
-```text
 ProfileService/
 ├── App/
 │   ├── main.py
 │   └── database_connection.py
 ├── database/
 │   └── ProfileService.bak
-├── .env.example
+├── .env
 ├── .gitignore
 ├── .dockerignore
 ├── Dockerfile
@@ -30,18 +28,20 @@ ProfileService/
 └── README.md
 ```
 
-## 1. Restore the Database
+Steps to setup:
+
+1. Restore the Database
 
 The database backup is provided in:
 
-`database/ProfileService.bak`
+"database/ProfileService.bak"
 
 1. Open SQL Server Management Studio (SSMS).
 2. Connect to your local SQL Server instance.
-3. Right-click **Databases**.
-4. Select **Restore Database**.
-5. Select **Device** as the source.
-6. Browse to `database/ProfileService.bak`.
+3. Right-click "Databases".
+4. Select "Restore Database".
+5. Select "Device" as the source.
+6. Browse to "database/ProfileService.bak".
 7. Select the backup file.
 8. Click **OK** to restore the database.
 
