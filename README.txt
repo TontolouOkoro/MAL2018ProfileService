@@ -26,11 +26,11 @@ ProfileService/
 ├── docker-compose.yml
 ├── requirements.txt
 └── README.md
-```
+
 
 Steps to setup:
 
-1. Restore the Database
+### 1. Restore the Database
 
 The database backup is provided in:
 
@@ -41,15 +41,15 @@ The database backup is provided in:
 3. Right-click "Databases".
 4. Select "Restore Database".
 5. Select "Device" as the source.
-6. Browse to "database/ProfileService.bak".
+6. Browse and find "database/ProfileService.bak".
 7. Select the backup file.
-8. Click **OK** to restore the database.
+8. Click "OK" to restore the database.
 
 The restored database should be named:
 
-`ProfileService`
+"ProfileService"
 
-## 2. Configure SQL Server
+### 2. Configure SQL Server
 
 The application connects to SQL Server running on the host computer.
 
@@ -63,7 +63,7 @@ Configure SQL Server as follows:
 
 The login must have the necessary permissions to execute the application's database operations.
 
-## 3. Configure Environment Variables
+### 3. Configure Environment Variables
 
 Create a ".env" file by copying the example file and renaming it in the project root directory.
 
@@ -74,21 +74,18 @@ DB_NAME=ProfileService
 DB_USER=TestUser
 DB_PASSWORD=your_sql_password <--replace the password with your own
 
-**Important:** Do not share or commit your `.env` file.
-
-## 4. Run the Application
+### 4. Run the Application
 
 1. Ensure Docker Desktop is running.
 2. Open a terminal in the project directory.
-3. Run the following command:
+3. Run the following command into the windows powershell:
 
-```powershell
-docker compose up --build
-```
+"docker compose up --build"
+
 
 Docker will build the application image and start the FastAPI container.
 
-## 5. Access the API
+### 5. Access the API
 
 Once the container has started, access the interactive Swagger documentation:
 
@@ -98,42 +95,26 @@ The API can also be accessed at:
 
 http://localhost:8000
 
-## 6. Stop the Application
+### 6. Stop the Application
 
-To stop and remove the application container, run:
+To stop and remove the application container, open the windows powershell again and run:
 
-```powershell
-docker compose down
-```
+"docker compose down"
 
 ## 7. Troubleshooting
 
-### Database connection failed
+in the case where the Database connection failed
 
 Check that:
 
 - SQL Server is running.
 - TCP/IP is enabled.
-- SQL Server is listening on port `1433`.
+- SQL Server is listening on port "1433".
 - The database has been restored successfully.
 - The SQL login and password are correct.
 - The login has the necessary database permissions.
 
-### Docker cannot connect to SQL Server
-
-Ensure the connection string uses:
-
-`host.docker.internal,1433`
-
-Do not use `localhost` as the SQL Server address inside the Docker container.
-
-### Port 8000 is already in use
-
-Stop the application using port 8000 or change the port mapping in `docker-compose.yml`.
-
----
-
-## Technologies Used
+### things used
 
 - Python
 - FastAPI
