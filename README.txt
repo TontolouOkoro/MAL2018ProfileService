@@ -65,18 +65,14 @@ The login must have the necessary permissions to execute the application's datab
 
 ## 3. Configure Environment Variables
 
-Create a `.env` file in the project root directory.
+Create a ".env" file by copying the example file and renaming it in the project root directory.
 
 Use the following configuration:
 
-```env
 DB_SERVER=host.docker.internal,1433
 DB_NAME=ProfileService
-DB_USER=FastAPI_User
-DB_PASSWORD=your_sql_password
-```
-
-Replace `your_sql_password` with the password for your SQL Server login.
+DB_USER=TestUser
+DB_PASSWORD=your_sql_password <--replace the password with your own
 
 **Important:** Do not share or commit your `.env` file.
 
